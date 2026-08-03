@@ -1,0 +1,219 @@
+
+##############################################################################
+#  {'width': 16, 'drop': 0.5, 'wd': 0.05, 'lr': 0.001, 'tag': 'w16'}
+##############################################################################
+device=cpu  subjects=4  mode=pooled
+  train:   3456 trials, 4 subjects, static 250, dynamic 300
+  train:   1152 trials, 4 subjects, static 250, dynamic 300
+  test :    576 trials, 4 subjects, static 250, dynamic 300
+parameters: 0.62 M
+ep  1  loss 10.140   1.6s
+ep  2  loss 9.741   1.6s
+ep  3  loss 9.469   1.6s
+ep  4  loss 9.367   1.7s
+ep  5  loss 9.309  VAL  1.39/ 6.16  |  test obj  1.39/ 7.47  col 41.67 (bal 16.67)   7.5s  *
+ep  6  loss 9.272   1.8s
+ep  7  loss 9.255   1.6s
+ep  8  loss 9.236   1.6s
+ep  9  loss 9.217   1.7s
+ep 10  loss 9.215  VAL  1.48/ 7.38  |  test obj  1.22/ 5.90  col 41.67 (bal 16.67)   1.9s  *
+ep 11  loss 9.204   1.6s
+ep 12  loss 9.190   1.6s
+ep 13  loss 9.184   1.5s
+ep 14  loss 9.177   1.5s
+ep 15  loss 9.166  VAL  1.56/ 6.42  |  test obj  1.39/ 8.33  col 41.67 (bal 16.67)   1.8s
+ep 16  loss 9.162   1.6s
+ep 17  loss 9.160   1.6s
+ep 18  loss 9.145   1.6s
+ep 19  loss 9.149   1.5s
+ep 20  loss 9.138  VAL  1.22/ 6.94  |  test obj  1.74/ 7.29  col 41.67 (bal 16.67)   1.7s
+ep 21  loss 9.135   1.5s
+ep 22  loss 9.125   1.5s
+ep 23  loss 9.115   1.5s
+ep 24  loss 9.120   1.5s
+ep 25  loss 9.115  VAL  1.39/ 7.20  |  test obj  1.74/ 7.29  col 41.67 (bal 16.67)   1.7s
+ep 26  loss 9.109   1.5s
+ep 27  loss 9.117   1.5s
+ep 28  loss 9.113   1.5s
+ep 29  loss 9.110   1.6s
+ep 30  loss 9.106  VAL  1.39/ 7.38  |  test obj  1.74/ 7.47  col 41.67 (bal 16.67)   1.9s
+
+==============================================================================
+BEST @ epoch 10   (n_test = 576, chance obj 1.39/6.94)
+==============================================================================
+model                   obj top-1  obj top-5  col top-1  col top-2   col bal
+Neuro-3D (CVPR'25)           5.91      16.30      39.93      61.40         —
+BrainGS  (CVPR'26)           6.48      18.75      42.20      64.92         —
+CALIB-Net (ours)             1.22       5.90      41.67      73.61     16.67
+majority baseline            1.39       6.94      41.67      73.61     16.67
+
+permutation null p = 0.8557 (95th pct 1.91)
+clip-retrieval only: 1.74/6.60   cls-head only: 1.04/6.77
+saved -> g:\codes\Ass\ML_1\project\results\model_w16.json
+
+##############################################################################
+#  {'width': 32, 'drop': 0.5, 'wd': 0.05, 'lr': 0.001, 'tag': 'w32'}
+##############################################################################
+device=cpu  subjects=4  mode=pooled
+  train:   3456 trials, 4 subjects, static 250, dynamic 300
+  train:   1152 trials, 4 subjects, static 250, dynamic 300
+  test :    576 trials, 4 subjects, static 250, dynamic 300
+parameters: 0.71 M
+ep  1  loss 10.159   2.4s
+ep  2  loss 9.723   2.3s
+ep  3  loss 9.441   2.6s
+ep  4  loss 9.341   2.4s
+ep  5  loss 9.290  VAL  1.56/ 7.47  |  test obj  1.04/ 7.81  col 41.67 (bal 16.67)   2.8s  *
+ep  6  loss 9.262   2.5s
+ep  7  loss 9.238   2.5s
+ep  8  loss 9.223   2.6s
+ep  9  loss 9.212   2.5s
+ep 10  loss 9.204  VAL  1.56/ 6.60  |  test obj  0.87/ 8.16  col 41.67 (bal 16.67)   3.1s
+ep 11  loss 9.194   2.8s
+ep 12  loss 9.181   2.8s
+ep 13  loss 9.169   2.8s
+ep 14  loss 9.158   3.0s
+ep 15  loss 9.146  VAL  1.04/ 6.08  |  test obj  1.04/ 6.77  col 41.67 (bal 16.67)   4.1s
+ep 16  loss 9.126   3.4s
+ep 17  loss 9.119   3.2s
+ep 18  loss 9.089   3.2s
+ep 19  loss 9.073   3.2s
+ep 20  loss 9.055  VAL  1.30/ 6.34  |  test obj  1.39/ 7.47  col 41.67 (bal 16.67)   4.4s
+ep 21  loss 9.040   3.1s
+ep 22  loss 9.018   3.0s
+ep 23  loss 8.999   2.8s
+ep 24  loss 8.975   3.1s
+ep 25  loss 8.975  VAL  1.22/ 6.34  |  test obj  0.52/ 5.73  col 41.67 (bal 16.67)   3.1s
+ep 26  loss 8.962   2.8s
+ep 27  loss 8.970   3.2s
+ep 28  loss 8.953   3.1s
+ep 29  loss 8.970   3.0s
+ep 30  loss 8.950  VAL  1.13/ 6.51  |  test obj  0.69/ 6.25  col 41.67 (bal 16.67)   3.5s
+
+==============================================================================
+BEST @ epoch 5   (n_test = 576, chance obj 1.39/6.94)
+==============================================================================
+model                   obj top-1  obj top-5  col top-1  col top-2   col bal
+Neuro-3D (CVPR'25)           5.91      16.30      39.93      61.40         —
+BrainGS  (CVPR'26)           6.48      18.75      42.20      64.92         —
+CALIB-Net (ours)             1.04       7.81      41.67      73.61     16.67
+majority baseline            1.39       6.94      41.67      73.61     16.67
+
+permutation null p = 0.8657 (95th pct 2.08)
+clip-retrieval only: 1.39/7.12   cls-head only: 1.39/7.47
+saved -> g:\codes\Ass\ML_1\project\results\model_w32.json
+
+##############################################################################
+#  {'width': 64, 'drop': 0.6, 'wd': 0.1, 'lr': 0.001, 'tag': 'w64_reg'}
+##############################################################################
+device=cpu  subjects=4  mode=pooled
+  train:   3456 trials, 4 subjects, static 250, dynamic 300
+  train:   1152 trials, 4 subjects, static 250, dynamic 300
+  test :    576 trials, 4 subjects, static 250, dynamic 300
+parameters: 0.98 M
+ep  1  loss 10.202   4.2s
+ep  2  loss 9.777   4.2s
+ep  3  loss 9.459   4.2s
+ep  4  loss 9.362   4.2s
+ep  5  loss 9.293  VAL  1.39/ 6.68  |  test obj  1.74/ 7.64  col 41.67 (bal 16.67)   5.1s  *
+ep  6  loss 9.257   4.3s
+ep  7  loss 9.240   4.1s
+ep  8  loss 9.232   4.4s
+ep  9  loss 9.221   4.9s
+ep 10  loss 9.207  VAL  1.39/ 7.47  |  test obj  2.43/ 8.16  col 41.67 (bal 16.67)   5.9s  *
+ep 11  loss 9.195   5.2s
+ep 12  loss 9.189   5.1s
+ep 13  loss 9.179   5.2s
+ep 14  loss 9.169   5.0s
+ep 15  loss 9.157  VAL  1.30/ 7.64  |  test obj  1.04/ 6.77  col 41.67 (bal 16.67)   5.7s
+ep 16  loss 9.141   5.0s
+ep 17  loss 9.123   5.1s
+ep 18  loss 9.111   5.1s
+ep 19  loss 9.084   5.0s
+ep 20  loss 9.063  VAL  1.56/ 6.42  |  test obj  1.04/ 7.12  col 41.67 (bal 16.67)   5.8s
+ep 21  loss 9.044   5.7s
+ep 22  loss 9.020   6.4s
+ep 23  loss 8.993   6.0s
+ep 24  loss 8.962   6.6s
+ep 25  loss 8.956  VAL  0.95/ 6.51  |  test obj  1.56/ 7.64  col 41.67 (bal 16.67)   7.5s
+ep 26  loss 8.947   7.1s
+ep 27  loss 8.924   5.0s
+ep 28  loss 8.926   5.0s
+ep 29  loss 8.927   4.9s
+ep 30  loss 8.927  VAL  0.95/ 6.34  |  test obj  1.56/ 7.99  col 41.67 (bal 16.67)   5.4s
+
+==============================================================================
+BEST @ epoch 10   (n_test = 576, chance obj 1.39/6.94)
+==============================================================================
+model                   obj top-1  obj top-5  col top-1  col top-2   col bal
+Neuro-3D (CVPR'25)           5.91      16.30      39.93      61.40         —
+BrainGS  (CVPR'26)           6.48      18.75      42.20      64.92         —
+CALIB-Net (ours)             2.43       8.16      41.67      73.61     16.67
+majority baseline            1.39       6.94      41.67      73.61     16.67
+
+permutation null p = 0.0050 (95th pct 2.08)
+clip-retrieval only: 2.26/7.47   cls-head only: 2.08/8.16
+saved -> g:\codes\Ass\ML_1\project\results\model_w64_reg.json
+
+##############################################################################
+#  {'width': 32, 'drop': 0.7, 'wd': 0.1, 'lr': 0.001, 'tag': 'w32_heavy'}
+##############################################################################
+device=cpu  subjects=4  mode=pooled
+  train:   3456 trials, 4 subjects, static 250, dynamic 300
+  train:   1152 trials, 4 subjects, static 250, dynamic 300
+  test :    576 trials, 4 subjects, static 250, dynamic 300
+parameters: 0.71 M
+ep  1  loss 10.330   2.5s
+ep  2  loss 9.980   2.5s
+ep  3  loss 9.619   2.5s
+ep  4  loss 9.427   2.5s
+ep  5  loss 9.340  VAL  1.22/ 6.77  |  test obj  1.04/ 6.60  col 41.67 (bal 16.67)   2.9s  *
+ep  6  loss 9.293   2.7s
+ep  7  loss 9.261   2.5s
+ep  8  loss 9.246   2.5s
+ep  9  loss 9.234   2.5s
+ep 10  loss 9.225  VAL  1.56/ 6.86  |  test obj  1.91/ 6.60  col 41.67 (bal 16.67)   2.9s  *
+ep 11  loss 9.221   2.6s
+ep 12  loss 9.223   2.6s
+ep 13  loss 9.208   2.6s
+ep 14  loss 9.202   2.5s
+ep 15  loss 9.199  VAL  1.22/ 6.60  |  test obj  1.22/ 7.12  col 41.67 (bal 16.67)   2.9s
+ep 16  loss 9.194   2.5s
+ep 17  loss 9.193   2.6s
+ep 18  loss 9.188   2.5s
+ep 19  loss 9.191   2.5s
+ep 20  loss 9.191  VAL  1.30/ 6.42  |  test obj  1.39/ 6.60  col 41.67 (bal 16.67)   2.9s
+ep 21  loss 9.188   2.6s
+ep 22  loss 9.177   2.5s
+ep 23  loss 9.180   2.5s
+ep 24  loss 9.179   2.5s
+ep 25  loss 9.178  VAL  1.30/ 6.77  |  test obj  1.22/ 7.12  col 41.67 (bal 16.67)   3.0s
+ep 26  loss 9.180   2.6s
+ep 27  loss 9.178   2.5s
+ep 28  loss 9.183   2.5s
+ep 29  loss 9.176   2.5s
+ep 30  loss 9.174  VAL  1.30/ 6.25  |  test obj  1.22/ 7.12  col 41.67 (bal 16.67)   3.0s
+
+==============================================================================
+BEST @ epoch 10   (n_test = 576, chance obj 1.39/6.94)
+==============================================================================
+model                   obj top-1  obj top-5  col top-1  col top-2   col bal
+Neuro-3D (CVPR'25)           5.91      16.30      39.93      61.40         —
+BrainGS  (CVPR'26)           6.48      18.75      42.20      64.92         —
+CALIB-Net (ours)             1.91       6.60      41.67      73.61     16.67
+majority baseline            1.39       6.94      41.67      73.61     16.67
+
+permutation null p = 0.1095 (95th pct 1.91)
+clip-retrieval only: 1.39/6.94   cls-head only: 1.39/7.12
+saved -> g:\codes\Ass\ML_1\project\results\model_w32_heavy.json
+
+==============================================================================
+config            width  drop   obj@1   obj@5  col bal   perm p
+==============================================================================
+w64_reg              64   0.6    2.43    8.16    16.67   0.0050
+w32_heavy            32   0.7    1.91    6.60    16.67   0.1095
+w16                  16   0.5    1.22    5.90    16.67   0.8557
+w32                  32   0.5    1.04    7.81    16.67   0.8657
+chance                           1.39    6.94    16.67
+
+saved -> g:\codes\Ass\ML_1\project\results\model_sweep.json

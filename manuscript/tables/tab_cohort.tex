@@ -1,0 +1,35 @@
+\begin{table*}[t]
+\centering\small
+\caption{Per-subject decoding across the full EEG-3D cohort ($n=12$) with a regularised
+linear decoder. Bits recovered is $\log_2 72$ minus the mean negative log-likelihood, so it
+is negative when the decoder is confidently wrong more often than right. Colour balanced
+accuracy corrects for the severe class imbalance; balanced chance is 16.67\%.}
+\label{tab:cohort}
+\begin{tabular}{lccccc}
+\toprule
+& \multicolumn{3}{c}{72-way object identity} & \multicolumn{2}{c}{6-way colour} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+Subject & top-1 (\%) & $p$ & bits & top-1 (\%) & balanced (\%) \\
+\midrule
+sub07 & 6.25 & \textbf{0.002} & +0.120 & 39.58 & 15.92 \\
+sub01 & 4.86 & \textbf{0.012} & +0.086 & 42.36 & 17.62 \\
+sub11 & 4.86 & \textbf{0.008} & +0.185 & 41.67 & 17.00 \\
+sub03 & 2.78 & 0.130 & +0.188 & 39.58 & 17.18 \\
+sub04 & 2.78 & 0.106 & -0.095 & 38.89 & 16.06 \\
+sub06 & 2.78 & 0.158 & +0.050 & 41.67 & 17.43 \\
+sub02 & 2.08 & 0.333 & -0.277 & 37.50 & 15.34 \\
+sub05 & 2.08 & 0.333 & -0.232 & 41.67 & 16.92 \\
+sub08 & 1.39 & 0.619 & -0.338 & 41.67 & 18.18 \\
+sub10 & 1.39 & 0.639 & -0.238 & 40.28 & 16.45 \\
+sub12 & 1.39 & 0.615 & -0.279 & 43.75 & 18.18 \\
+sub09 & 0.69 & 0.864 & -0.154 & 43.75 & 18.60 \\
+\midrule
+\textbf{Cohort mean} & \textbf{2.78} &
+\textbf{0.016} &
+\textbf{-0.082} &
+\textbf{41.03} &
+\textbf{17.07} \\
+Chance / majority baseline & 1.39 & --- & 0.000 & 41.67 & 16.67 \\
+\bottomrule
+\end{tabular}
+\end{table*}

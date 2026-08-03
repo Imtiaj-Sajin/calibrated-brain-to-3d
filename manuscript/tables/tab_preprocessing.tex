@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering\small
+\caption{Effect of nuisance-variance handling on 72-way decoding (5 subjects, chance 1.39\%
+top-1). Restricting the decoder to the canonical 50--350\,ms object-category window drops
+performance to chance, while the late window does not --- the released epochs do not behave
+like a visual category response.}
+\label{tab:preproc}
+\begin{tabular}{lccc}
+\toprule
+Preprocessing & top-1 (\%) & top-5 (\%) & \#\,significant \\
+\midrule
+as released & 3.06 & 14.31 & 2/5 \\
+baseline-corrected (first 100 ms) & 3.06 & 14.31 & 2/5 \\
+linear detrend & 3.06 & 13.19 & 1/5 \\
+cubic detrend & 3.75 & 13.75 & 3/5 \\
+quintic detrend & 2.78 & 11.39 & 2/5 \\
+band-pass 1-40 Hz & 3.06 & 11.81 & 2/5 \\
+band-pass 4-40 Hz & 3.19 & 12.08 & 1/5 \\
+crop 50-350 ms only & 1.25 & 7.50 & 0/5 \\
+crop 600-1000 ms only & 2.36 & 9.31 & 3/5 \\
+\bottomrule
+\end{tabular}
+\end{table*}

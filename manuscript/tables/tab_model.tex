@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\centering\small
+\caption{Four decoding approaches on EEG-3D under the published protocol
+(objects 08--09 held out, test repetitions averaged, all 12 subjects). None
+closes the gap to the published results. ``Above null'' counts subjects whose
+top-1 exceeds their own 500-fold label-permutation null; neither published
+system reports this. Model selection --- epochs, ensemble weights --- used a
+validation split (objects 06--07) disjoint from both training and test.}
+\label{tab:model}
+\begin{tabular}{lccc}
+\toprule
+Model & object top-1 (\%) & object top-5 (\%) & above own null \\
+\midrule
+Chance & 1.39 & 6.94 & --- \\
+\midrule
+CALIB-Net, deep (1.9\,M parameters) & 1.74 & 7.12 & $p=0.26$ \\
+CALIB-Net, best of capacity sweep ($w{=}64$, drop 0.6) & 2.43 & 8.16 & $p=0.005$ \\
+Shallow, per-subject & 2.43 & 10.76 & 2 / 12 \\
+Shallow, pooled over 12 subjects & 2.66 & 10.82 & 3 / 12 \\
+\textbf{Ensemble (ours, best)} & \textbf{2.72} & \textbf{11.98} & \textbf{5 / 12} \\
+\midrule
+Neuro-3D~\cite{neuro3d} \emph{reported} & 5.91 & 16.30 & not reported \\
+BrainGS~\cite{braings} \emph{reported}  & 6.48 & 18.75 & not reported \\
+\bottomrule
+\end{tabular}
+\end{table*}

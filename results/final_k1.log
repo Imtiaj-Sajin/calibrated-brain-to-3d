@@ -1,0 +1,15 @@
+device cuda | 12 subjects | arch eegnet | supertrials k=1-1 | mixup 0.4
+  train:  10368 trials, 12 subjects, static 250, dynamic 300
+  train:   1728 trials, 12 subjects, static 250, dynamic 300
+  test :   1728 trials, 12 subjects, static 250, dynamic 300
+  seed 0: best ep  36  val  5.49  ->  test  3.53/11.98  col 41.67 (bal 16.67)
+  seed 1: best ep  60  val  6.18  ->  test  3.82/12.73  col 41.67 (bal 16.67)
+  seed 2: best ep  54  val  5.38  ->  test  3.59/13.95  col 41.67 (bal 16.67)
+  seed 3: best ep  54  val  6.01  ->  test  3.59/12.56  col 41.67 (bal 16.67)
+  seed 4: best ep  30  val  6.03  ->  test  2.72/10.94  col 41.55 (bal 16.62)
+  seed 5: best ep  36  val  5.59  ->  test  3.53/13.89  col 41.61 (bal 16.64)
+  seed 6: best ep  42  val  5.79  ->  test  3.41/13.14  col 41.67 (bal 16.67)
+  seed 7: best ep  60  val  5.32  ->  test  2.78/11.46  col 41.67 (bal 16.67)
+  seed 8: best ep  48  val  6.13  ->  test  3.70/13.89  col 41.67 (bal 16.67)
+  seed 9: best ep  60  val  5.67  ->  test  3.70/13.66  col 41.67 (bal 16.67)
+  seed 10: best ep  42  val  5.82  ->  test  2.95/13.37  col 41.67 (bal 16.67)

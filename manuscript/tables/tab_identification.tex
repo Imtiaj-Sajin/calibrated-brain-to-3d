@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering\small
+\caption{The proposed identification metric on the 144-object test set. A stimulus-blind
+predictor sits at chance \emph{by construction}, the property Chamfer and F1 lack
+(cf.\ Tab.~\ref{tab:f1sat}). Note that even a perfect category classifier reaches only the
+78th percentile: category identity does not determine which exemplar was seen.}
+\label{tab:identification}
+\begin{tabular}{lcccc}
+\toprule
+Predictor & mean rank & top-1 (\%) & top-10 (\%) & percentile \\
+\midrule
+One fixed shape ($\varnothing$) & 72.5 & 0.69 & 6.94 & 50.0 \\
+Random training object ($\varnothing$) & 73.1 & 0.69 & 7.64 & 49.6 \\
+Category posterior @ 6.5\% (current SOTA) & 64.0 & 0.69 & 13.89 & 56.0 \\
+Category posterior @ 25\% & 61.0 & 5.56 & 20.14 & 58.1 \\
+Category posterior @ 50\% & 51.3 & 10.42 & 31.25 & 64.8 \\
+Perfect 72-way classifier & 32.1 & 18.75 & 50.00 & 78.2 \\
+The exact object ($\star$) & 1.0 & 100.00 & 100.00 & 100.0 \\
+\midrule
+Chance & 72.5 & 0.69 & 6.94 & 50.0 \\
+\bottomrule
+\end{tabular}
+\end{table*}

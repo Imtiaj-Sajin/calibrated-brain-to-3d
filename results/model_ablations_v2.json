@@ -1,0 +1,42 @@
+[
+  {
+    "tag": "k1_nosuper",
+    "desc": "no supertrial averaging",
+    "top1": 3.877314814814815,
+    "top5": 13.368055555555555,
+    "p": 0.001996007984031936,
+    "nsig": 7
+  },
+  {
+    "tag": "k8_super",
+    "desc": "heavier supertrial averaging",
+    "top1": 3.9930555555555554,
+    "top5": 12.5,
+    "p": 0.001996007984031936,
+    "nsig": 8
+  },
+  {
+    "tag": "nomixup",
+    "desc": "no mixup",
+    "top1": 3.4722222222222223,
+    "top5": 13.368055555555555,
+    "p": 0.001996007984031936,
+    "nsig": 4
+  },
+  {
+    "tag": "onehot",
+    "desc": "near-one-hot targets (no CLIP structure)",
+    "top1": 3.761574074074074,
+    "top5": 13.599537037037038,
+    "p": 0.001996007984031936,
+    "nsig": 7
+  },
+  {
+    "tag": "nodynamic",
+    "desc": "static stream only",
+    "top1": 2.8935185185185186,
+    "top5": 11.631944444444445,
+    "p": 0.001996007984031936,
+    "nsig": 4
+  }
+]

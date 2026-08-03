@@ -1,0 +1,56 @@
+{
+  "n_test": 144,
+  "chance_rank": 72.5,
+  "chance_top1": 0.6944444444444444,
+  "results": {
+    "blind fixed shape": {
+      "mean_rank": 72.5,
+      "median_rank": 72.5,
+      "top1_identification": 0.6944444444444444,
+      "top10_identification": 6.944444444444445,
+      "percentile": 50.0
+    },
+    "blind random train object": {
+      "mean_rank": 73.0625,
+      "median_rank": 75.0,
+      "top1_identification": 0.6944444444444444,
+      "top10_identification": 7.638888888888889,
+      "percentile": 49.60664335664335
+    },
+    "category posterior, top-1 = 6.5%": {
+      "mean_rank": 63.97222222222222,
+      "median_rank": 57.0,
+      "top1_identification": 0.6944444444444444,
+      "top10_identification": 13.88888888888889,
+      "percentile": 55.96348096348096
+    },
+    "category posterior, top-1 = 25.0%": {
+      "mean_rank": 60.979166666666664,
+      "median_rank": 60.0,
+      "top1_identification": 5.555555555555555,
+      "top10_identification": 20.13888888888889,
+      "percentile": 58.05652680652681
+    },
+    "category posterior, top-1 = 50.0%": {
+      "mean_rank": 51.291666666666664,
+      "median_rank": 36.5,
+      "top1_identification": 10.416666666666668,
+      "top10_identification": 31.25,
+      "percentile": 64.83100233100232
+    },
+    "category posterior, top-1 = 100.0%": {
+      "mean_rank": 32.11805555555556,
+      "median_rank": 10.5,
+      "top1_identification": 18.75,
+      "top10_identification": 50.0,
+      "percentile": 78.239121989122
+    },
+    "ORACLE exact object": {
+      "mean_rank": 1.0,
+      "median_rank": 1.0,
+      "top1_identification": 100.0,
+      "top10_identification": 100.0,
+      "percentile": 100.0
+    }
+  }
+}

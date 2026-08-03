@@ -1,0 +1,1118 @@
+<title>Calibrated Brain-to-3D — Research Proposal</title>
+
+<style>
+/* ───────────────────────── tokens ───────────────────────── */
+:root{
+  --paper:#F2F4F1; --raise:#FFFFFF; --ink:#13191B; --ink-2:#3B474C;
+  --muted:#5D6A71; --faint:#8A959B; --rule:#DCE1DD; --rule-2:#C7CFCA;
+  --pen:#B0342B;                 /* the red-pen accent: corrections, nulls */
+  --pen-soft:#F3E2E0;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a;
+  --ok:#1f7a4d;
+  --shadow:0 1px 2px rgba(19,25,27,.06),0 8px 24px -12px rgba(19,25,27,.18);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono","Roboto Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:where(:not([data-theme="light"])){
+    --paper:#0D1113; --raise:#141A1D; --ink:#E7ECEA; --ink-2:#BFC9C7;
+    --muted:#93A0A5; --faint:#6C7A80; --rule:#212B2F; --rule-2:#2E3A3F;
+    --pen:#E27A6F; --pen-soft:#2A1A18;
+    --s1:#3987e5; --s2:#d95926; --s3:#199e70;
+    --ok:#4fb587;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -14px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0D1113; --raise:#141A1D; --ink:#E7ECEA; --ink-2:#BFC9C7;
+  --muted:#93A0A5; --faint:#6C7A80; --rule:#212B2F; --rule-2:#2E3A3F;
+  --pen:#E27A6F; --pen-soft:#2A1A18;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70;
+  --ok:#4fb587;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -14px rgba(0,0,0,.7);
+}
+:root[data-theme="light"]{
+  --paper:#F2F4F1; --raise:#FFFFFF; --ink:#13191B; --ink-2:#3B474C;
+  --muted:#5D6A71; --faint:#8A959B; --rule:#DCE1DD; --rule-2:#C7CFCA;
+  --pen:#B0342B; --pen-soft:#F3E2E0;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a;
+  --ok:#1f7a4d;
+}
+
+/* ───────────────────────── base ───────────────────────── */
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:16.5px;line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px 120px}
+p{margin:0 0 1em;max-width:68ch;color:var(--ink-2)}
+strong{color:var(--ink);font-weight:650}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;text-wrap:balance;margin:0}
+code,.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+hr{border:0;border-top:1px solid var(--rule);margin:0}
+
+.eyebrow{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--pen);margin:0 0 14px;font-weight:600;
+}
+.eyebrow.plain{color:var(--faint)}
+
+/* ───────────────────────── masthead ───────────────────────── */
+.mast{padding:76px 0 40px;border-bottom:2px solid var(--ink)}
+.mast h1{font-size:clamp(38px,6vw,64px);line-height:1.03;letter-spacing:-.02em;margin-bottom:22px}
+.mast h1 em{font-style:italic;color:var(--pen)}
+.dek{font-size:19.5px;line-height:1.55;color:var(--ink-2);max-width:60ch;margin:0 0 30px}
+.meta{
+  display:flex;flex-wrap:wrap;gap:8px 26px;font-family:var(--mono);
+  font-size:12px;color:var(--muted);letter-spacing:.02em;
+}
+.meta b{color:var(--ink);font-weight:600}
+
+/* ───────────────────────── stat strip ───────────────────────── */
+.strip{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));
+  gap:1px;background:var(--rule);border:1px solid var(--rule);
+  margin:34px 0 0;
+}
+.stat{background:var(--paper);padding:20px 20px 18px}
+.stat .v{font-family:var(--mono);font-size:29px;font-weight:600;letter-spacing:-.02em;
+  color:var(--pen);line-height:1.1;font-variant-numeric:tabular-nums}
+.stat .k{font-size:12.5px;color:var(--muted);margin-top:7px;line-height:1.4}
+
+/* ───────────────────────── sections ───────────────────────── */
+section{padding:64px 0 0}
+section > h2{
+  font-size:clamp(25px,3.4vw,33px);letter-spacing:-.015em;line-height:1.16;
+  margin:0 0 8px;max-width:24ch;
+}
+.lede{font-size:17.5px;color:var(--muted);max-width:66ch;margin:0 0 32px}
+
+/* ───────────────────────── finding blocks ───────────────────────── */
+.finding{
+  border:1px solid var(--rule);background:var(--raise);
+  box-shadow:var(--shadow);margin:0 0 22px;
+}
+.finding > header{
+  display:flex;align-items:baseline;gap:14px;padding:18px 24px 14px;
+  border-bottom:1px solid var(--rule);flex-wrap:wrap;
+}
+.tag{
+  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;
+  background:var(--pen);color:#fff;padding:3px 8px;border-radius:2px;flex:none;
+}
+.finding > header h3{font-size:19.5px;line-height:1.3;letter-spacing:-.01em;flex:1;min-width:260px}
+.verdict{
+  font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--pen);border:1px solid currentColor;padding:2px 7px;border-radius:2px;flex:none;
+}
+.verdict.soft{color:var(--muted)}
+.fbody{padding:22px 24px 24px}
+.fbody > :last-child{margin-bottom:0}
+
+.cvm{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);
+  border:1px solid var(--rule);margin:0 0 20px}
+.cvm > div{background:var(--raise);padding:16px 18px}
+.cvm h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--faint);margin:0 0 9px;font-weight:600}
+.cvm p{margin:0;font-size:15px;max-width:none}
+.cvm .mine h4{color:var(--pen)}
+@media(max-width:720px){.cvm{grid-template-columns:1fr}}
+
+/* ───────────────────────── tables ───────────────────────── */
+.tw{overflow-x:auto;margin:0 0 20px;border:1px solid var(--rule);background:var(--raise)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+th,td{padding:9px 14px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal;min-width:190px}
+thead th{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--faint);font-weight:600;border-bottom:1px solid var(--rule-2);
+}
+tbody td{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--ink-2)}
+tbody td:first-child{font-family:var(--sans);color:var(--ink)}
+tbody tr:last-child td{border-bottom:0}
+tr.hl td{background:var(--pen-soft);color:var(--ink);font-weight:600}
+tr.rule-top td{border-top:1px solid var(--rule-2)}
+.pen{color:var(--pen);font-weight:650}
+.dim{color:var(--faint)}
+caption{caption-side:bottom;text-align:left;padding:11px 14px;font-size:12.5px;
+  color:var(--muted);border-top:1px solid var(--rule);line-height:1.5}
+
+/* ───────────────────────── figures ───────────────────────── */
+figure{margin:0 0 22px;border:1px solid var(--rule);background:var(--raise);padding:20px 22px 16px}
+figure svg{display:block;width:100%;height:auto;overflow:visible}
+figcaption{font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:12px;
+  padding-top:11px;border-top:1px solid var(--rule);max-width:74ch}
+.legend{display:flex;flex-wrap:wrap;gap:7px 20px;margin:0 0 14px;
+  font-size:12.5px;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:15px;height:3px;border-radius:2px;flex:none}
+.legend i.dash{background:none;border-top:2px dashed var(--muted);height:0}
+text{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.ax{fill:var(--faint);font-size:10.5px}
+.axl{fill:var(--muted);font-size:11px;font-family:var(--sans)}
+.dl{font-size:11px;font-weight:600}
+.grid{stroke:var(--rule);stroke-width:1}
+.axis{stroke:var(--rule-2);stroke-width:1}
+
+/* ───────────────────────── pillars ───────────────────────── */
+.pillar{border:1px solid var(--rule);background:var(--raise);margin:0 0 20px;
+  box-shadow:var(--shadow);overflow:hidden}
+.pillar > header{padding:20px 24px 16px;border-bottom:1px solid var(--rule);
+  display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.pnum{font-family:var(--serif);font-size:34px;line-height:1;color:var(--pen);
+  font-weight:600;flex:none;letter-spacing:-.02em}
+.pillar header h3{font-size:21px;line-height:1.25;flex:1;min-width:240px}
+.pillar header .sub{font-family:var(--mono);font-size:11px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--faint);width:100%;margin-top:2px}
+.pbody{padding:22px 24px 24px}
+.pbody > :last-child{margin-bottom:0}
+.pbody ul{margin:0 0 14px;padding-left:0;list-style:none}
+.pbody li{position:relative;padding-left:22px;margin-bottom:9px;color:var(--ink-2);
+  font-size:15.5px;max-width:70ch}
+.pbody li::before{content:"";position:absolute;left:2px;top:.62em;width:9px;height:1.5px;
+  background:var(--pen)}
+.novel{border-left:2px solid var(--pen);padding:2px 0 2px 16px;margin:16px 0 0;
+  font-size:14.5px;color:var(--ink-2)}
+.novel b{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--pen);display:block;margin-bottom:5px}
+
+/* ───────────────────────── plan ───────────────────────── */
+.phases{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.phase{background:var(--raise);padding:18px 22px;display:grid;
+  grid-template-columns:96px 1fr 1fr;gap:20px;align-items:start}
+.phase .when{font-family:var(--mono);font-size:12px;color:var(--pen);font-weight:600;
+  letter-spacing:.04em}
+.phase h4{font-size:16px;margin-bottom:5px}
+.phase p{font-size:14px;margin:0;color:var(--muted)}
+.phase .out{font-size:13.5px;color:var(--ink-2)}
+.phase .out b{font-family:var(--mono);font-size:10px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--faint);display:block;margin-bottom:4px;font-weight:600}
+@media(max-width:760px){.phase{grid-template-columns:1fr;gap:10px}}
+
+.risks{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:1px;
+  background:var(--rule);border:1px solid var(--rule)}
+.risk{background:var(--raise);padding:18px 20px}
+.risk h4{font-size:15px;margin-bottom:7px;color:var(--pen)}
+.risk p{font-size:14px;margin:0;color:var(--muted)}
+
+.venues{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;
+  background:var(--rule);border:1px solid var(--rule)}
+.venue{background:var(--raise);padding:18px 20px}
+.venue .n{font-family:var(--serif);font-size:17px;font-weight:600;margin-bottom:3px}
+.venue .q{font-family:var(--mono);font-size:11px;color:var(--pen);letter-spacing:.05em;
+  margin-bottom:8px}
+.venue p{font-size:13.5px;margin:0;color:var(--muted)}
+
+.callout{border:1px solid var(--pen);background:var(--pen-soft);padding:20px 24px;margin:0 0 24px}
+.callout p{color:var(--ink);margin:0;max-width:72ch}
+.callout p + p{margin-top:.8em}
+
+.repro{font-family:var(--mono);font-size:12.5px;color:var(--muted);line-height:1.9}
+.repro b{color:var(--ink);font-weight:600}
+
+footer{margin-top:70px;padding-top:26px;border-top:1px solid var(--rule);
+  font-size:13px;color:var(--faint);max-width:74ch}
+</style>
+
+<div class="wrap">
+
+<!-- ══════════════════════ MASTHEAD ══════════════════════ -->
+<header class="mast">
+  <p class="eyebrow">Research proposal &middot; EEG → 3D visual decoding</p>
+  <h1>The prior is doing<br>most of the <em>talking</em>.</h1>
+  <p class="dek">
+    Brain-to-3D decoding from EEG is being won by better generative priors, not by better
+    neural decoding. We re-measured the published benchmarks on the released EEG-3D data and
+    found the headline metrics are reproducible without using the brain at all. We propose a
+    calibrated alternative: decode what is decodable, and put a statistical guarantee on the rest.
+  </p>
+  <div class="meta">
+    <span><b>Base papers</b> Neuro-3D (CVPR&nbsp;2025) · BrainGS (CVPR&nbsp;2026)</span>
+    <span><b>Dataset</b> EEG-3D — 12 subjects, 72 categories, 720 objects</span>
+    <span><b>Status</b> Pilot analyses complete on real data</span>
+  </div>
+
+  <div class="strip">
+    <div class="stat"><div class="v">77.01</div>
+      <div class="k">Published F1 on EEG-3D — matched by <em>one fixed shape</em> used for all 144 test objects</div></div>
+    <div class="stat"><div class="v">41.7%</div>
+      <div class="k">Majority-colour baseline. Published colour accuracy: 39.9% and 42.2%</div></div>
+    <div class="stat"><div class="v">−0.08</div>
+      <div class="k">Mean bits/trial recovered about object identity, of the 6.17 needed — negative</div></div>
+    <div class="stat"><div class="v">3 / 12</div>
+      <div class="k">Subjects where object identity decodes above their own permutation null</div></div>
+  </div>
+  <p style="margin-top:26px;font-size:14px;color:var(--muted);max-width:70ch">
+    All twelve subjects of EEG-3D were downloaded and analysed. Every number in this document is
+    measured on the released data using the authors' own split and normalisation.
+  </p>
+</header>
+
+<!-- ══════════════════════ 1. SETTING ══════════════════════ -->
+<section id="setting">
+  <p class="eyebrow plain">01 — Where the field is</p>
+  <h2>Two years of rapid progress, all of it on the generator</h2>
+  <p class="lede">
+    The task — reconstruct the 3D object a person is looking at, from scalp EEG — was introduced
+    by Neuro-3D and immediately became competitive.
+  </p>
+
+  <p>
+    <strong>Neuro-3D</strong> (CVPR 2025) released EEG-3D: 12 subjects, 64-channel EEG, 72 object
+    categories × 10 objects, each shown as a 0.5&nbsp;s static image and a 6&nbsp;s rotating video.
+    It decodes a colored point cloud with a diffusion decoder.
+    <strong>BrainGS</strong> (CVPR 2026) replaces the point-cloud decoder with 3D Gaussian Splatting,
+    adds a multi-view stabiliser and a colour decoupler, and reports large gains on every metric.
+    Around them, <strong>3D-Telepathy</strong> (NeRF), <strong>Mind2Matter</strong> (EEG→text→3D
+    Gaussians), <strong>EEG2Mesh</strong>, and <strong>Brain3D</strong> (EEG→image→MLLM→mesh) all
+    appeared within twelve months.
+  </p>
+  <p>
+    Every one of these papers improves the <em>decoder</em>. Meanwhile the quantity that actually
+    measures how much the brain contributed barely moved: 72-way object accuracy went from
+    <span class="num">5.91%</span> to <span class="num">6.48%</span>, against a
+    <span class="num">1.39%</span> chance level. That gap between spectacular renders and
+    near-floor semantics is the thing worth investigating.
+  </p>
+
+  <div class="callout">
+    <p><strong>The question this proposal starts from.</strong> If a model identifies the object
+    correctly 6.5% of the time, what exactly is in the other 93.5% of its beautiful reconstructions?</p>
+  </div>
+</section>
+
+<!-- ══════════════════════ 2. AUDIT ══════════════════════ -->
+<section id="audit">
+  <p class="eyebrow plain">02 — What we measured</p>
+  <h2>Six findings from the released data</h2>
+  <p class="lede">
+    We downloaded EEG-3D, reproduced the official split and normalisation from the authors'
+    own dataloader, and ran the control experiments the papers do not report. Findings F1–F3
+    need no model — they follow from the released point clouds, labels, and the papers' own
+    published numbers. F4–F6 use our own deliberately simple linear decoders.
+  </p>
+
+  <!-- F1 -->
+  <div class="finding">
+    <header>
+      <span class="tag">F1</span>
+      <h3>The reported F1 score is reachable by a single fixed shape</h3>
+      <span class="verdict">metric saturated</span>
+    </header>
+    <div class="fbody">
+      <div class="cvm">
+        <div><h4>Published</h4><p>Neuro-3D reports <span class="num">F1 = 77.01</span> on EEG-3D.
+          The F1 distance threshold τ is not stated in the paper and no metric code is in the release.</p></div>
+        <div class="mine"><h4>Our measurement</h4><p>We swept τ. A single training shape
+          (<code>fish_03</code>) emitted for <em>all 144</em> test objects reaches
+          <span class="num">F1 = 77.01</span> at <span class="num">τ = 0.273</span> — 27% of the
+          object radius. A random <em>wrong-category</em> object reaches it at
+          <span class="num">τ = 0.369</span>.</p></div>
+      </div>
+
+      <figure>
+        <div class="legend">
+          <span><i style="background:var(--s2)"></i>One fixed shape for every test object <em>(no EEG)</em></span>
+          <span><i style="background:var(--s3)"></i>Oracle category prototype</span>
+          <span><i style="background:var(--s1)"></i>The true object + small jitter</span>
+          <span><i class="dash"></i>Published F1 = 77.01</span>
+        </div>
+        <svg viewBox="0 0 720 320" role="img" aria-label="F1 score against distance threshold. A fixed shape reaches the published F1 of 77.01 at a threshold of 0.273.">
+          <g class="grid">
+            <line x1="64" y1="280" x2="690" y2="280"/><line x1="64" y1="230" x2="690" y2="230"/>
+            <line x1="64" y1="180" x2="690" y2="180"/><line x1="64" y1="130" x2="690" y2="130"/>
+            <line x1="64" y1="80"  x2="690" y2="80"/> <line x1="64" y1="30"  x2="690" y2="30"/>
+          </g>
+          <line class="axis" x1="64" y1="30" x2="64" y2="280"/>
+          <g class="ax" text-anchor="end">
+            <text x="55" y="284">0</text><text x="55" y="234">20</text><text x="55" y="184">40</text>
+            <text x="55" y="134">60</text><text x="55" y="84">80</text><text x="55" y="34">100</text>
+          </g>
+          <g class="ax" text-anchor="middle">
+            <text x="64"  y="300">0</text><text x="220.5" y="300">0.10</text>
+            <text x="377" y="300">0.20</text><text x="533.5" y="300">0.30</text><text x="690" y="300">0.40</text>
+          </g>
+          <text class="axl" x="377" y="317" text-anchor="middle">F1 distance threshold τ (fraction of object radius)</text>
+          <text class="axl" x="16" y="155" text-anchor="middle" transform="rotate(-90,16,155)">F1 score</text>
+
+          <!-- published F1 reference -->
+          <line x1="64" y1="87.5" x2="690" y2="87.5" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 5"/>
+          <text class="dl" x="682" y="80" text-anchor="end" fill="var(--muted)">F1 = 77.01 as published</text>
+
+          <!-- true object + jitter -->
+          <polyline fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"
+            points="71.8,276.8 79.7,256.8 95.3,167.5 142.3,33.5 220.5,30 298.8,30 377,30 533.5,30 690,30"/>
+          <!-- oracle category prototype -->
+          <polyline fill="none" stroke="var(--s3)" stroke-width="2" stroke-linejoin="round"
+            points="71.8,279.5 79.7,276.3 95.3,261.8 142.3,209.8 220.5,152.5 298.8,117.3 377,93.5 533.5,65 690,50"/>
+          <!-- fixed shape -->
+          <polyline fill="none" stroke="var(--s2)" stroke-width="2.5" stroke-linejoin="round"
+            points="71.8,279.8 79.7,278.8 95.3,271.5 142.3,236.8 220.5,189.3 298.8,151.5 377,119.3 533.5,75.5 690,50.5"/>
+
+          <!-- crossing marker -->
+          <circle cx="491" cy="87.5" r="5" fill="var(--s2)" stroke="var(--raise)" stroke-width="2"/>
+          <line x1="491" y1="87.5" x2="491" y2="280" stroke="var(--s2)" stroke-width="1" stroke-dasharray="3 4" opacity=".7"/>
+          <text class="dl" x="484" y="272" text-anchor="end" fill="var(--s2)">τ = 0.273</text>
+        </svg>
+        <figcaption>
+          At thresholds tight enough to be meaningful (τ ≤ 0.02) every baseline scores under 8 and
+          only a near-exact match separates from the pack. At the τ that reproduces the published
+          number, the metric no longer distinguishes a correct reconstruction from a fixed
+          stand-in. <em>144 test objects, 2048 points each, official normalisation.</em>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- F2 -->
+  <div class="finding">
+    <header>
+      <span class="tag">F2</span>
+      <h3>Chamfer distance places both papers between "no information" and "knows the category"</h3>
+      <span class="verdict soft">narrow margin</span>
+    </header>
+    <div class="fbody">
+      <p>
+        We built stimulus-blind predictors that receive zero EEG, and oracle predictors that are
+        told the true category. Published results should sit far from the blind end. They do not
+        sit very far.
+      </p>
+      <figure>
+        <svg viewBox="0 0 720 300" role="img" aria-label="Chamfer distance ladder from stimulus-blind baselines to oracle category retrieval, with the two published results in between.">
+          <g class="grid">
+            <line x1="270" y1="14" x2="270" y2="268"/><line x1="363" y1="14" x2="363" y2="268"/>
+            <line x1="456" y1="14" x2="456" y2="268"/><line x1="549" y1="14" x2="549" y2="268"/>
+            <line x1="642" y1="14" x2="642" y2="268"/>
+          </g>
+          <line class="axis" x1="270" y1="268" x2="690" y2="268"/>
+          <g class="ax" text-anchor="middle">
+            <text x="270" y="284">0</text><text x="363" y="284">4</text><text x="456" y="284">8</text>
+            <text x="549" y="284">12</text><text x="642" y="284">16</text>
+          </g>
+          <text class="axl" x="480" y="299" text-anchor="middle">Chamfer distance ×100 — lower is better</text>
+
+          <g font-size="12.5" fill="var(--ink)" font-family="var(--sans)">
+            <text x="262" y="30"  text-anchor="end">Random training object</text>
+            <text x="262" y="60"  text-anchor="end">One fixed shape, all 144</text>
+            <text x="262" y="90"  text-anchor="end">Sibling test object</text>
+            <text x="262" y="120" text-anchor="end">Best-of-5 random training</text>
+            <text x="262" y="150" text-anchor="end">Oracle category medoid</text>
+            <text x="262" y="180" text-anchor="end" font-weight="650" fill="var(--pen)">Neuro-3D, reported</text>
+            <text x="262" y="210" text-anchor="end">Oracle category, best-of-5</text>
+            <text x="262" y="240" text-anchor="end" font-weight="650" fill="var(--pen)">BrainGS, reported</text>
+          </g>
+
+          <g>
+            <rect x="270" y="18"  width="394.6" height="16" rx="4" fill="var(--s2)"/>
+            <rect x="270" y="48"  width="229.0" height="16" rx="4" fill="var(--s2)"/>
+            <rect x="270" y="78"  width="204.6" height="16" rx="4" fill="var(--s2)"/>
+            <rect x="270" y="108" width="150.6" height="16" rx="4" fill="var(--s2)"/>
+            <rect x="270" y="138" width="142.3" height="16" rx="4" fill="var(--s3)"/>
+            <rect x="270" y="168" width="124.4" height="16" rx="4" fill="var(--pen)"/>
+            <rect x="270" y="198" width="64.6"  height="16" rx="4" fill="var(--s3)"/>
+            <rect x="270" y="228" width="53.9"  height="16" rx="4" fill="var(--pen)"/>
+          </g>
+          <g class="dl" fill="var(--ink-2)">
+            <text x="672.6" y="30">16.97</text><text x="507" y="60">9.85</text>
+            <text x="482.6" y="90">8.80</text><text x="428.6" y="120">6.48</text>
+            <text x="420.3" y="150">6.12</text>
+            <text x="402.4" y="180" fill="var(--pen)" font-weight="700">5.35</text>
+            <text x="342.6" y="210">2.78</text>
+            <text x="331.9" y="240" fill="var(--pen)" font-weight="700">2.32</text>
+          </g>
+        </svg>
+        <figcaption>
+          Orange = zero neural information. Green = told the true category. A unit sphere, omitted
+          for scale, scores 52.6. Neuro-3D's 5.35 lands between a best-of-5 blind draw (6.48) and
+          oracle category retrieval (2.78) — capturing roughly <strong>30%</strong> of the
+          available gap. <em>Caveat: neither paper specifies its Chamfer convention or scale, so
+          cross-paper comparison rests on the ×10⁻² convention they state. Fixing this ambiguity is
+          itself part of the proposal.</em>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- F3 -->
+  <div class="finding">
+    <header>
+      <span class="tag">F3</span>
+      <h3>Colour decoding is fully explained by class imbalance</h3>
+      <span class="verdict">at chance</span>
+    </header>
+    <div class="fbody">
+      <div class="cvm">
+        <div><h4>Published</h4><p>Both papers report colour accuracy against
+          <span class="num">chance = 16.67%</span> (one of six colour classes) and conclude the
+          brain signal carries colour.</p></div>
+        <div class="mine"><h4>Our measurement</h4><p>The six colour classes in EEG-3D are severely
+          imbalanced. On the official 144-object test set the majority class alone is
+          <span class="num">41.67%</span> and the top two are <span class="num">73.61%</span>.
+          Both published results fall <em>at or below</em> that constant predictor.</p></div>
+      </div>
+
+      <figure>
+        <div class="legend">
+          <span><i style="background:var(--s1)"></i>Top-1</span>
+          <span><i style="background:var(--s2)"></i>Top-2</span>
+          <span><i class="dash"></i>Constant majority-class predictor</span>
+        </div>
+        <svg viewBox="0 0 720 300" role="img" aria-label="Colour accuracy for both published methods and our linear decoder, all at or below the majority-class baseline.">
+          <g class="grid">
+            <line x1="70" y1="250" x2="700" y2="250"/><line x1="70" y1="200" x2="700" y2="200"/>
+            <line x1="70" y1="150" x2="700" y2="150"/><line x1="70" y1="100" x2="700" y2="100"/>
+            <line x1="70" y1="50"  x2="700" y2="50"/>
+          </g>
+          <line class="axis" x1="70" y1="250" x2="700" y2="250"/>
+          <g class="ax" text-anchor="end">
+            <text x="61" y="254">0</text><text x="61" y="204">20</text><text x="61" y="154">40</text>
+            <text x="61" y="104">60</text><text x="61" y="54">80</text>
+          </g>
+          <text class="axl" x="20" y="150" text-anchor="middle" transform="rotate(-90,20,150)">Accuracy (%)</text>
+
+          <!-- baselines -->
+          <line x1="70" y1="145.8" x2="700" y2="145.8" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 5"/>
+          <text class="dl" x="694" y="139" text-anchor="end" fill="var(--muted)">41.67 — majority top-1</text>
+          <line x1="70" y1="65.9" x2="700" y2="65.9" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 5"/>
+          <text class="dl" x="694" y="59" text-anchor="end" fill="var(--muted)">73.61 — majority top-2</text>
+
+          <!-- groups: Neuro-3D, BrainGS, ours -->
+          <g>
+            <rect x="118" y="150.2" width="52" height="99.8" rx="4" fill="var(--s1)"/>
+            <rect x="174" y="96.5"  width="52" height="153.5" rx="4" fill="var(--s2)"/>
+            <rect x="334" y="144.5" width="52" height="105.5" rx="4" fill="var(--s1)"/>
+            <rect x="390" y="87.7"  width="52" height="162.3" rx="4" fill="var(--s2)"/>
+            <rect x="550" y="148.7" width="52" height="101.3" rx="4" fill="var(--s1)"/>
+            <rect x="606" y="68.3"  width="52" height="181.7" rx="4" fill="var(--s2)"/>
+          </g>
+          <g class="dl" fill="var(--ink-2)" text-anchor="middle">
+            <text x="144" y="144">39.9</text><text x="200" y="90">61.4</text>
+            <text x="360" y="138">42.2</text><text x="416" y="82">64.9</text>
+            <text x="576" y="142">40.5</text><text x="632" y="62">72.7</text>
+          </g>
+          <g class="axl" text-anchor="middle" fill="var(--ink)">
+            <text x="172" y="270">Neuro-3D</text>
+            <text x="388" y="270">BrainGS</text>
+            <text x="604" y="270">Our linear decoder</text>
+          </g>
+          <g class="ax" text-anchor="middle">
+            <text x="172" y="286">CVPR 2025</text><text x="388" y="286">CVPR 2026</text>
+            <text x="604" y="286">3 subjects, mean</text>
+          </g>
+        </svg>
+        <figcaption>
+          The decisive statistic is <strong>balanced accuracy</strong>, which corrects for imbalance.
+          Across all twelve subjects our decoder scores
+          <span class="num">17.07 ± 1.00%</span> against a balanced chance level of
+          <span class="num">16.67%</span> — not distinguishable from chance, t(11) = 1.41,
+          p = 0.19. Its raw top-1 of <span class="num">41.03%</span> is if anything
+          <em>below</em> the constant majority predictor at 41.67%, t(11) = −1.16, p = 0.27.
+          Neither published paper reports balanced accuracy or a majority-class baseline.
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- F4 -->
+  <div class="finding">
+    <header>
+      <span class="tag">F4</span>
+      <h3>Object identity carries a fraction of one bit, and is not significant for every subject</h3>
+      <span class="verdict soft">weak but real</span>
+    </header>
+    <div class="fbody">
+      <p>
+        Naming one of 72 categories requires <span class="num">6.17</span> bits. We measured how
+        many our decoder actually recovers, using a strictly proper scoring rule, and ran a
+        permutation test per subject — a control neither paper performs. All twelve subjects.
+      </p>
+      <div class="tw">
+        <table>
+          <caption>Our linear decoder, static 1&nbsp;s epoch, official split, test repetitions
+            averaged per the authors' protocol. 500-fold label-permutation null per subject.
+            Bits recovered is log₂72 minus the mean negative log-likelihood, so it is negative when
+            the decoder is confidently wrong more often than it is right.</caption>
+          <thead><tr><th>Subject</th><th>Top-1 (%)</th><th>p vs own null</th><th>Bits recovered</th></tr></thead>
+          <tbody>
+            <tr><td>sub07</td><td>6.25</td><td class="pen">0.002</td><td>+0.120</td></tr>
+            <tr><td>sub01</td><td>4.86</td><td class="pen">0.012</td><td>+0.086</td></tr>
+            <tr><td>sub11</td><td>4.86</td><td class="pen">0.008</td><td>+0.185</td></tr>
+            <tr><td>sub03</td><td>2.78</td><td class="dim">0.130</td><td>+0.188</td></tr>
+            <tr><td>sub04</td><td>2.78</td><td class="dim">0.106</td><td>−0.095</td></tr>
+            <tr><td>sub06</td><td>2.78</td><td class="dim">0.158</td><td>+0.050</td></tr>
+            <tr><td>sub02 · sub05</td><td>2.08</td><td class="dim">0.333</td><td>−0.277 · −0.232</td></tr>
+            <tr><td>sub08 · sub10 · sub12</td><td>1.39</td><td class="dim">0.62–0.64</td><td>−0.338 … −0.238</td></tr>
+            <tr><td>sub09</td><td>0.69</td><td class="dim">0.864</td><td>−0.154</td></tr>
+            <tr class="rule-top"><td><b>Cohort mean</b></td><td><b>2.78 ± 1.70</b></td><td class="pen"><b>0.016</b> <span class="dim">(group t-test)</span></td><td><b>−0.082</b></td></tr>
+            <tr><td>Chance</td><td>1.39</td><td>—</td><td>0.000</td></tr>
+            <tr class="hl"><td>Ceiling — name the category</td><td>100</td><td>—</td><td>6.170</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        The effect is real <em>at the group level</em> — mean top-1 of 2.78% against 1.39% chance,
+        t(11) = 2.83, p = 0.016 — but it survives its own permutation null in only
+        <strong>3 of 12 subjects</strong>, and the mean information recovered is
+        <strong>negative</strong>: averaged over the cohort our decoder is confidently wrong more
+        often than it is right. Our decoder is deliberately simple and reaches roughly half the
+        published top-1, so the published models do extract more. The point is the size of the
+        budget they are working with.
+      </p>
+    </div>
+  </div>
+
+  <!-- F5 -->
+  <div class="finding">
+    <header>
+      <span class="tag">F5</span>
+      <h3>Cross-subject transfer works for a quarter of subjects and fails for the rest</h3>
+      <span class="verdict soft">weak, uneven</span>
+    </header>
+    <div class="fbody">
+      <p>
+        Both papers train and test one model per subject and never report generalisation. We ran
+        leave-one-subject-out over the full cohort: train on the other eleven subjects, test on the
+        held-out one, with no adaptation at all beyond per-subject z-scoring.
+      </p>
+      <div class="tw">
+        <table>
+          <caption>Leave-one-subject-out, 72-way, all 12 subjects. Chance is 1.39%.
+            Three subjects clear their own permutation null; nine do not.</caption>
+          <thead><tr><th>Held-out subject</th><th>Top-1 (%)</th><th>Top-5 (%)</th><th>p vs own null</th></tr></thead>
+          <tbody>
+            <tr><td>sub07</td><td>6.25</td><td>10.42</td><td class="pen">0.002</td></tr>
+            <tr><td>sub01</td><td>4.86</td><td>15.97</td><td class="pen">0.012</td></tr>
+            <tr><td>sub03</td><td>4.17</td><td>17.36</td><td class="pen">0.026</td></tr>
+            <tr><td>sub04</td><td>3.47</td><td>12.50</td><td class="dim">0.064</td></tr>
+            <tr><td>sub12</td><td>2.08</td><td>10.42</td><td class="dim">0.337</td></tr>
+            <tr><td>sub02 · sub05 · sub06 · sub09 · sub10</td><td>1.39</td><td>8.3–12.5</td><td class="dim">0.59–0.62</td></tr>
+            <tr><td>sub08 · sub11</td><td>0.69</td><td>10.4–11.1</td><td class="dim">0.86</td></tr>
+            <tr class="rule-top"><td><b>Cohort mean</b></td><td><b>2.43</b></td><td><b>11.9</b></td><td><b>3 of 12 significant</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        This is a <em>correction</em> to our own first pass: on a four-subject subsample nothing
+        transferred, but with eleven subjects of training data three held-out subjects decode
+        significantly — and sub07 and sub01 transfer about as well as they decode within-subject.
+        So a shared representation does exist; it simply does not reach most people.
+      </p>
+      <p>
+        For any application outside the lab — a clinical BCI, a communication aid — a model that
+        must be retrained from 5.5 hours of recording per person is not deployable. That
+        <strong>3 of 12</strong> already work zero-shot, with no adaptation whatsoever, is the
+        encouraging half of this finding and the reason Pillar II is worth attempting.
+      </p>
+    </div>
+  </div>
+
+  <!-- F6 -->
+  <div class="finding">
+    <header>
+      <span class="tag">F6</span>
+      <h3>The epochs are drift-dominated, and the signal is in the wrong time window</h3>
+      <span class="verdict">anomalous</span>
+    </header>
+    <div class="fbody">
+      <p>
+        Object category information in EEG is known to peak between roughly 100 and 300&nbsp;ms after
+        stimulus onset. We measured where it actually lives in the released epochs.
+      </p>
+
+      <figure>
+        <div class="legend">
+          <span><i style="background:var(--s1)"></i>72-way top-5 accuracy, mean of 4 subjects</span>
+          <span><i class="dash"></i>Chance = 6.94</span>
+        </div>
+        <svg viewBox="0 0 720 300" role="img" aria-label="Time-resolved decoding accuracy is at chance during the classic visual window and peaks late, around 560 to 660 milliseconds.">
+          <rect x="118" y="26" width="188" height="222" fill="var(--s2)" opacity=".09"/>
+          <text class="ax" x="212" y="42" text-anchor="middle" fill="var(--s2)">expected category window</text>
+          <text class="ax" x="212" y="56" text-anchor="middle" fill="var(--s2)">100–300 ms</text>
+          <g class="grid">
+            <line x1="70" y1="248" x2="700" y2="248"/><line x1="70" y1="211" x2="700" y2="211"/>
+            <line x1="70" y1="174" x2="700" y2="174"/><line x1="70" y1="137" x2="700" y2="137"/>
+            <line x1="70" y1="100" x2="700" y2="100"/><line x1="70" y1="63"  x2="700" y2="63"/>
+          </g>
+          <line class="axis" x1="70" y1="248" x2="700" y2="248"/>
+          <g class="ax" text-anchor="end">
+            <text x="61" y="252">6.0</text><text x="61" y="215">6.8</text><text x="61" y="178">7.6</text>
+            <text x="61" y="141">8.4</text><text x="61" y="104">9.2</text><text x="61" y="67">10.0</text>
+          </g>
+          <g class="ax" text-anchor="middle">
+            <text x="70" y="268">0</text><text x="212" y="268">200</text><text x="355" y="268">400</text>
+            <text x="497" y="268">600</text><text x="640" y="268">800</text>
+          </g>
+          <text class="axl" x="385" y="290" text-anchor="middle">Time from static-image onset (ms)</text>
+          <text class="axl" x="18" y="140" text-anchor="middle" transform="rotate(-90,18,140)">Top-5 accuracy (%)</text>
+
+          <line x1="70" y1="204.5" x2="700" y2="204.5" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 5"/>
+
+          <polyline fill="none" stroke="var(--s1)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"
+            points="70,196.2 98.4,167.1 126.8,207.3 155.2,196.2 183.5,217.5 211.9,204.5 240.3,201.3 268.7,191.1
+                    297.1,136.9 325.5,120.7 353.9,117.9 382.3,117.9 410.6,141.9 439,107.6 467.4,92.8 495.8,137.7
+                    524.2,136.9 552.6,134.1 581,155.9 609.4,167.1 637.7,196.2 666.1,178.2 694.5,192.5"/>
+          <circle cx="467.4" cy="92.8" r="5" fill="var(--s1)" stroke="var(--raise)" stroke-width="2"/>
+          <text class="dl" x="467.4" y="82" text-anchor="middle" fill="var(--s1)">9.35 at 560–660 ms</text>
+        </svg>
+        <figcaption>
+          Decoding sits at chance through the entire window where object identity should appear,
+          then rises to its peak between 440 and 660&nbsp;ms. This is not the signature of a visual
+          category response.
+        </figcaption>
+      </figure>
+
+      <p>Two supporting measurements make the picture concrete:</p>
+      <div class="tw">
+        <table>
+          <caption>Signal forensics on the released 1&nbsp;s epochs. Split-half reliability is the
+            correlation between evoked waveforms computed from odd and even trials.</caption>
+          <thead><tr><th>Subject</th><th>Slow-ramp variance</th><th>|ERP| 80–200 ms</th><th>|ERP| 800–1000 ms</th><th>Reliability, early</th><th>Reliability, late</th></tr></thead>
+          <tbody>
+            <tr><td>sub01</td><td>50.4%</td><td>0.380</td><td>0.938</td><td>0.548</td><td>0.806</td></tr>
+            <tr><td>sub02</td><td>59.2%</td><td>0.128</td><td>1.885</td><td>0.460</td><td>0.903</td></tr>
+            <tr><td>sub03</td><td>47.6%</td><td>0.372</td><td>0.763</td><td>0.211</td><td>0.876</td></tr>
+            <tr><td>sub04</td><td>26.8%</td><td>0.178</td><td>0.703</td><td>−0.033</td><td>0.629</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Between a quarter and 60% of epoch variance is a slow polynomial ramp, and the deflection
+        near the end of the epoch is 2–15× larger and far more reliable than the visual evoked
+        complex. Restricting the decoder to 50–350&nbsp;ms drops mean top-1 to
+        <span class="num">1.25%</span> — chance is <span class="num">1.39%</span> — while the
+        600–1000&nbsp;ms window gives <span class="num">2.36%</span>.
+      </p>
+      <p>
+        We also ran the confound probe from Li et&nbsp;al. (TPAMI 2020): decoding a label that
+        tracks position in the session rather than visual content. It came out at chance
+        (11.6–12.8% against 12.5%), so we find <strong>no evidence</strong> of the classic
+        block-design artefact. The drift is real but it does not appear to encode the labels —
+        it is nuisance variance that swamps the response, which is a tractable problem.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ 3. DIAGNOSIS ══════════════════════ -->
+<section id="diagnosis">
+  <p class="eyebrow plain">03 — Diagnosis</p>
+  <h2>The bottleneck is neural information, not generative capacity</h2>
+  <p class="lede">
+    Every finding points the same way. The field is scaling the half of the pipeline that is
+    already strong.
+  </p>
+  <div class="callout">
+    <p><strong>Adding a better 3D generator to a 0.2-bit signal produces a better-looking
+    hallucination, not a better reconstruction.</strong></p>
+    <p>The correct responses are: measure the contribution honestly, extract more real signal, and
+    make the output state what it does and does not know. Those are our three pillars.</p>
+  </div>
+  <p>
+    This is not a claim that the published models are broken or that their authors acted in bad
+    faith — EEG-3D is a valuable dataset and both papers are careful engineering. It is a claim
+    that the <em>evaluation protocol</em> cannot currently tell decoding from prior-driven
+    plausibility, and that the field will keep optimising the wrong thing until it can. The
+    closest precedent, Shirakawa et&nbsp;al.'s "spurious reconstruction" analysis, made a related
+    argument for fMRI-to-2D-image decoding on the Natural Scenes Dataset. Nobody has made it for
+    EEG-to-3D, where the information budget is an order of magnitude tighter.
+  </p>
+</section>
+
+<!-- ══════════════════════ 3b. WE TRIED IT ══════════════════════ -->
+<section id="attempt">
+  <p class="eyebrow plain">03b — We tried to beat it</p>
+  <h2>Four attempts, none of which closed the gap</h2>
+  <p class="lede">
+    Before proposing that the ceiling can be raised, we tested the two most
+    obvious ways to raise it. Both failed, and the failures are more informative
+    than a success would have been.
+  </p>
+
+  <div class="tw">
+    <table>
+      <caption>72-way object decoding on the official split, all 12 subjects,
+        test repetitions averaged. Every configuration selected on validation
+        objects 06–07; the test split was evaluated once each.</caption>
+      <thead><tr><th>Model</th><th>obj top-1</th><th>obj top-5</th><th>Subjects above own null</th></tr></thead>
+      <tbody>
+        <tr><td>Chance</td><td>1.39</td><td>6.94</td><td>—</td></tr>
+        <tr><td>CALIB-Net, deep — 1.9 M params</td><td>1.74</td><td>7.12</td><td class="dim">p = 0.26</td></tr>
+        <tr><td>CALIB-Net, best of capacity sweep (w64, drop 0.6)</td><td>2.43</td><td>8.16</td><td>p = 0.005</td></tr>
+        <tr><td>Shallow, per-subject</td><td>2.43</td><td>10.76</td><td>2 / 12</td></tr>
+        <tr><td>Shallow, pooled over 12 subjects</td><td>2.66</td><td>10.82</td><td>3 / 12</td></tr>
+        <tr class="hl"><td>Ensemble — our best</td><td>2.72</td><td>11.98</td><td>5 / 12</td></tr>
+        <tr class="rule-top"><td>Neuro-3D (CVPR'25)</td><td class="pen">5.91</td><td class="pen">16.30</td><td class="dim">not reported</td></tr>
+        <tr><td>BrainGS (CVPR'26)</td><td class="pen">6.48</td><td class="pen">18.75</td><td class="dim">not reported</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="cvm">
+    <div><h4>Capacity is not the bottleneck</h4>
+      <p>A 1.9 M-parameter encoder reaches <span class="num">93.68%</span>
+        training accuracy and <span class="num">1.74%</span> test. It fits the
+        data perfectly and learns nothing that transfers to held-out exemplars.
+        A narrow band exists — width 64 with dropout 0.6 — where it beats chance
+        significantly (<span class="num">p = 0.005</span>) but still only reaches
+        2.43. Outside that band it either memorises or never fits at all.</p></div>
+    <div class="mine"><h4>Pooling subjects does not help</h4>
+      <p>Twelve-fold more training data (1,152 → 13,824 trials) buys
+        <span class="num">+0.23</span> points of top-1:
+        paired t(11) = 0.63, <span class="num">p = 0.54</span>. This is a clean
+        null on the most promising lever we had, and it matches the earlier
+        finding that only 3 of 12 subjects share transferable structure.</p></div>
+  </div>
+
+  <p>
+    One result cuts the other way and matters. On the strongest subjects the
+    ensemble reaches <strong>6.94 / 19.44</strong> (sub07) and
+    <strong>5.56 / 20.14</strong> (sub03), both <em>above</em> the published
+    cohort averages — while seven subjects stay indistinguishable from chance.
+    The published means are averages over exactly this kind of spread. What
+    limits the cohort number is not the decoder; it is that most people's
+    recordings carry no recoverable signal.
+  </p>
+
+  <div class="callout">
+    <p><strong>What this does to the proposal.</strong> Pillar II gets weaker and
+    Pillar III gets stronger. We can no longer promise to raise the information
+    ceiling — we tried the two obvious routes and measured nulls. What remains
+    defensible is to <em>measure</em> the ceiling correctly, and to make a
+    decoder that is honest about which subjects and trials it can say anything
+    about at all. The 2/12 → 5/12 improvement in reliably-above-null subjects is
+    the kind of gain that is actually available here.</p>
+  </div>
+
+  <p style="font-size:14px;color:var(--muted)">
+    Caveat stated plainly: this does not show the published methods are wrong or
+    irreproducible. They report ~6% and we did not match it. The gap is most
+    plausibly engineering — per-subject architecture tuning developed over far
+    longer than we spent. A negative result from one implementation is weak
+    evidence about what is achievable in principle, and we present it as such.
+  </p>
+</section>
+
+<!-- ══════════════════════ 4. PROPOSAL ══════════════════════ -->
+<section id="proposal">
+  <p class="eyebrow plain">04 — Proposal</p>
+  <h2>Decode what is decodable. Guarantee the rest.</h2>
+  <p class="lede">
+    Three pillars, each independently publishable, together forming one coherent paper.
+  </p>
+
+  <div class="pillar">
+    <header>
+      <span class="pnum">I</span>
+      <h3>A null-calibrated evaluation protocol for brain-to-3D</h3>
+      <span class="sub">Deliverable — benchmark + released harness</span>
+    </header>
+    <div class="pbody">
+      <ul>
+        <li><strong>Mandatory stimulus-blind nulls</strong>, matched to the sampling protocol under
+          test — a method reporting best-of-5 is compared against a best-of-5 null, not a single draw.</li>
+        <li><strong>Neural Information Gain</strong>, a normalised score
+          <code>NIG = (M<sub>blind</sub> − M<sub>method</sub>) / (M<sub>blind</sub> − M<sub>oracle</sub>)</code>,
+          reading 0 when the prior explains everything and 1 at the ceiling that perfect category
+          knowledge would allow. Neuro-3D scores ≈0.30 on Chamfer under our reconstruction.</li>
+        <li><strong>Identity-sensitive metrics</strong>: rank the true object among all test objects
+          using the reconstruction itself, rather than an N-way top-K on classifier features that
+          inherits the classifier's category bias.</li>
+        <li><strong>Imbalance-corrected attribute scores</strong> and per-subject permutation tests
+          as reporting requirements, plus a fixed, published Chamfer/F1 convention so numbers are
+          comparable across papers.</li>
+      </ul>
+
+      <p>
+        We have already built and validated the headline metric. Rank all 144 test objects by
+        distance to the reconstruction and report where the true one lands. A stimulus-blind
+        predictor lands at chance <em>by construction</em> — emit the same shape every trial and
+        the ranking never changes — which is precisely the property Chamfer and F1 lack.
+      </p>
+      <div class="tw">
+        <table>
+          <caption>Identification on the 144-object test set. Chance is rank 72.5 and 0.69% top-1.
+            Compare with F1, where the blind fixed shape scored 77.01.</caption>
+          <thead><tr><th>Predictor</th><th>Mean rank</th><th>Top-1 ID</th><th>Top-10 ID</th><th>Percentile</th></tr></thead>
+          <tbody>
+            <tr><td>Blind fixed shape</td><td>72.5</td><td>0.69%</td><td>6.94%</td><td>50.0%</td></tr>
+            <tr><td>Blind random training object</td><td>73.1</td><td>0.69%</td><td>7.64%</td><td>49.6%</td></tr>
+            <tr class="rule-top"><td>Category posterior at 6.5% — today's SOTA</td><td>64.0</td><td>0.69%</td><td>13.89%</td><td>56.0%</td></tr>
+            <tr><td>Category posterior at 25%</td><td>61.0</td><td>5.56%</td><td>20.14%</td><td>58.1%</td></tr>
+            <tr><td>Category posterior at 50%</td><td>51.3</td><td>10.42%</td><td>31.25%</td><td>64.8%</td></tr>
+            <tr><td>Perfect 72-way classifier</td><td>32.1</td><td>18.75%</td><td>50.00%</td><td>78.2%</td></tr>
+            <tr class="hl"><td>Oracle — the exact object</td><td>1.0</td><td>100%</td><td>100%</td><td>100%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        The metric behaves. Blind predictors sit exactly at chance, the score rises monotonically
+        with real information, and — importantly — a <em>perfect</em> category classifier still only
+        reaches the 78th percentile, because knowing the category does not tell you which of the two
+        test objects it was. That gap is the part of the problem the field has not started on.
+      </p>
+      <div class="novel"><b>Why it is new</b>
+        BASIC (2025) proposed multigranular evaluation for brain visual decoding, but it scores
+        semantic and structural correspondence on rendered images. It does not provide null models,
+        a normalised information-gain measure, or the statistical machinery to say whether a result
+        is distinguishable from a prior-only predictor.</div>
+    </div>
+  </div>
+
+  <div class="pillar">
+    <header>
+      <span class="pnum">II</span>
+      <h3>A drift-robust, time-resolved front-end</h3>
+      <span class="sub">Deliverable — locate the ceiling, not assume it can be raised</span>
+    </header>
+    <div class="pbody">
+      <p style="border-left:2px solid var(--pen);padding-left:14px;font-size:15px">
+        <strong>Revised after §03b.</strong> The two headline levers here —
+        capacity and subject pooling — were tested and both returned nulls. What
+        survives is the narrower set below, presented as open questions with
+        measurable outcomes rather than expected gains.
+      </p>
+      <ul>
+        <li><strong>Explicit nuisance-subspace suppression.</strong> Learn and project out the slow
+          non-visual component rather than hoping the network ignores it. Our crude cubic detrend
+          already lifts mean top-1 from 3.06% to 3.75% and takes 3 of 5 subjects above their
+          permutation null instead of 2.</li>
+        <li><strong>Temporal structure as an architectural prior.</strong> Decode a latent
+          trajectory rather than one pooled vector, and bind neural latency to generative scale:
+          early responses condition coarse geometry, later responses condition semantics and
+          surface. This yields a falsifiable prediction — ablating early windows should damage
+          structural metrics specifically, and late windows semantic ones.</li>
+        <li><strong>Rotation-phase decoding.</strong> The 6&nbsp;s stimulus is a 360° rotation, so
+          viewpoint is a periodic, phase-locked variable. BrainGS obtains viewpoint from the
+          <em>stimulus video</em> via optical flow; recovering it from the <em>EEG</em> would be a
+          genuine additional information channel and a testable neuroscience result.</li>
+        <li><strong>Subject selection, not subject pooling.</strong> Pooling failed
+          (p&nbsp;=&nbsp;0.54), but the ensemble raised subjects clearing their own null from
+          2/12 to 5/12. The tractable goal is not one model for everyone — it is knowing
+          in advance, from a short calibration recording, whether a given person is
+          decodable at all.</li>
+      </ul>
+      <div class="novel"><b>Positioning</b>
+        A NeurIPS 2025 workshop paper decodes rotation angle from EEG (≈10° error) on its own VR
+        dataset with 6 categories and reconstructs from a single subject. We would be the first to
+        attempt phase-locked viewpoint decoding on EEG-3D's 72 categories, and to combine it with
+        drift suppression and cross-subject transfer.</div>
+    </div>
+  </div>
+
+  <div class="pillar">
+    <header>
+      <span class="pnum">III</span>
+      <h3>Calibrated, set-valued 3D output with coverage guarantees</h3>
+      <span class="sub">Deliverable — the core methodological contribution</span>
+    </header>
+    <div class="pbody">
+      <p>
+        Rather than forcing a fraction of a bit to specify a million-parameter 3D asset, decode a
+        compact attribute posterior — category, colour, coarse geometry descriptors, viewpoint —
+        and carry its uncertainty all the way to the render.
+      </p>
+      <ul>
+        <li><strong>Evidential heads</strong> over the attribute space, separating uncertainty that
+          more data would fix from uncertainty inherent to the signal.</li>
+        <li><strong>Conformal prediction sets.</strong> Distribution-free, finite-sample coverage:
+          <em>"the perceived object is in this set of k shapes with probability ≥ 90%."</em> Set size
+          becomes an honest, automatic report of decoding difficulty. To our knowledge this has never
+          been applied in brain-to-3D decoding.</li>
+        <li><strong>Uncertainty-gated synthesis.</strong> Render the ensemble consistent with the
+          conformal set and expose a <em>neural uncertainty field</em> over the object, so a viewer
+          can see which geometry the brain determined and which the prior supplied.</li>
+        <li><strong>Barycentre readout</strong> when a single object is required — the
+          risk-minimising estimate under the reported metric, not a sample.</li>
+      </ul>
+
+      <figure>
+        <div class="legend">
+          <span><i style="background:var(--s2)"></i>Argmax retrieval — what a classify-then-retrieve pipeline emits</span>
+          <span><i style="background:var(--s1)"></i>Posterior barycentre — ours</span>
+        </div>
+        <svg viewBox="0 0 720 300" role="img" aria-label="Chamfer distance versus decoder accuracy. The posterior barycentre beats argmax retrieval at every accuracy below 100 percent.">
+          <g class="grid">
+            <line x1="70" y1="250" x2="700" y2="250"/><line x1="70" y1="204" x2="700" y2="204"/>
+            <line x1="70" y1="158" x2="700" y2="158"/><line x1="70" y1="112" x2="700" y2="112"/>
+            <line x1="70" y1="66"  x2="700" y2="66"/>
+          </g>
+          <line class="axis" x1="70" y1="250" x2="700" y2="250"/>
+          <g class="ax" text-anchor="end">
+            <text x="61" y="254">5</text><text x="61" y="208">7</text><text x="61" y="162">9</text>
+            <text x="61" y="116">11</text><text x="61" y="70">13</text>
+          </g>
+          <g class="ax" text-anchor="middle">
+            <text x="70" y="270">0</text><text x="196" y="270">20</text><text x="322" y="270">40</text>
+            <text x="448" y="270">60</text><text x="574" y="270">80</text><text x="700" y="270">100</text>
+          </g>
+          <text class="axl" x="385" y="292" text-anchor="middle">Category decoding accuracy (%)</text>
+          <text class="axl" x="18" y="150" text-anchor="middle" transform="rotate(-90,18,150)">Chamfer ×100</text>
+
+          <!-- realistic operating band -->
+          <rect x="70" y="26" width="51" height="224" fill="var(--pen)" opacity=".08"/>
+          <text class="ax" x="126" y="40" fill="var(--pen)">published methods operate here</text>
+
+          <polyline fill="none" stroke="var(--s2)" stroke-width="2.5" stroke-linejoin="round"
+            points="84.9,96.5 102.4,107.8 121.6,110.2 128.6,111.9 148.8,127.5 199.5,128.2 327.2,157.5
+                    526.8,210.1 700,248.6"/>
+          <polyline fill="none" stroke="var(--s1)" stroke-width="2.5" stroke-linejoin="round"
+            points="84.9,110.1 102.4,117.7 121.6,125.9 128.6,125.5 148.8,140.1 199.5,137.0 327.2,166.7
+                    526.8,215.7 700,247.7"/>
+          <g>
+            <circle cx="102.4" cy="107.8" r="4.5" fill="var(--s2)" stroke="var(--raise)" stroke-width="2"/>
+            <circle cx="102.4" cy="117.7" r="4.5" fill="var(--s1)" stroke="var(--raise)" stroke-width="2"/>
+          </g>
+          <text class="dl" x="176" y="103" fill="var(--ink-2)">11.18</text>
+          <text class="dl" x="176" y="128" fill="var(--ink-2)">10.75</text>
+          <line x1="140" y1="107.8" x2="168" y2="99" stroke="var(--rule-2)" stroke-width="1"/>
+          <line x1="140" y1="117.7" x2="168" y2="124" stroke="var(--rule-2)" stroke-width="1"/>
+        </svg>
+        <figcaption>
+          Controlled simulation on EEG-3D shapes: posteriors of known quality drive four readout
+          rules. The barycentre wins at all eight accuracy levels below 100% and loses only at
+          perfect certainty, exactly as the theory predicts (sign test p&nbsp;=&nbsp;0.004). At the
+          realistic 5% operating point it improves Chamfer by 0.43 (11.18 → 10.75), roughly 4%,
+          with no additional neural information. <em>Absolute values are higher than published
+          because these are coarse voxel prototypes, not a trained decoder — the comparison between
+          readout rules is the result, not the absolute level.</em>
+        </figcaption>
+      </figure>
+
+      <div class="novel"><b>Why it is new</b>
+        Uncertainty-aware brain decoding exists for 2D images, and conformal prediction is
+        established in other domains. Neither has been brought to 3D brain decoding, and no
+        existing brain-to-3D system produces a set-valued output, a coverage guarantee, or a
+        visualisation separating decoded from hallucinated geometry.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ 5. PLAN ══════════════════════ -->
+<section id="plan">
+  <p class="eyebrow plain">05 — Execution</p>
+  <h2>Work plan</h2>
+  <p class="lede">
+    Sequenced so that each phase produces a defensible result even if the next one underdelivers.
+  </p>
+  <div class="phases">
+    <div class="phase">
+      <div class="when">Weeks 1–4</div>
+      <div><h4>Complete the audit</h4><p>All 12 subjects, both published architectures re-run from
+        the released code, mismatched-EEG permutation tests on the full generative pipeline.</p></div>
+      <div class="out"><b>Output</b>Pillar I benchmark, frozen protocol, released harness</div>
+    </div>
+    <div class="phase">
+      <div class="when">Weeks 5–10</div>
+      <div><h4>Front-end</h4><p>Nuisance-subspace suppression, time-resolved encoder, rotation-phase
+        decoding, subject-adaptive normalisation with leave-one-subject-out evaluation.</p></div>
+      <div class="out"><b>Output</b>Measured information gain over the published encoders, on NIG</div>
+    </div>
+    <div class="phase">
+      <div class="when">Weeks 11–18</div>
+      <div><h4>Calibrated decoder</h4><p>Evidential attribute heads, conformal calibration on a
+        held-out split, uncertainty-gated 3D synthesis and the neural uncertainty field.</p></div>
+      <div class="out"><b>Output</b>Coverage curves, set-size distributions, ablations</div>
+    </div>
+    <div class="phase">
+      <div class="when">Weeks 19–24</div>
+      <div><h4>Generalisation and write-up</h4><p>Replicate the protocol on fMRI-Shape and one
+        EEG-2D dataset to show the framework is not EEG-3D-specific. Draft and submit.</p></div>
+      <div class="out"><b>Output</b>Manuscript, code, benchmark release</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ 6. RISKS ══════════════════════ -->
+<section id="risks">
+  <p class="eyebrow plain">06 — Honest risk register</p>
+  <h2>What could go wrong</h2>
+  <div class="risks">
+    <div class="risk">
+      <h4>The improvements are small</h4>
+      <p>Likely — the ceiling is low. Mitigation: the contribution is framed as calibration and
+        correct measurement, where a modest accuracy gain plus a guarantee is a complete result.
+        Pillar I stands alone if II and III underdeliver.</p>
+    </div>
+    <div class="risk">
+      <h4>Reviewers read it as an attack</h4>
+      <p>Mitigation: lead with the constructive framework, keep the audit as motivation, credit
+        both papers as the reason the task exists, and share findings with the original authors
+        before submission.</p>
+    </div>
+    <div class="risk">
+      <h4>Rotation-phase decoding fails</h4>
+      <p>Plausible given F6 — the dynamic epochs decoded worse than static in every pilot. A clean
+        null with a proper power analysis is still a reportable result, and Pillars I and III do
+        not depend on it.</p>
+    </div>
+    <div class="risk">
+      <h4>Compute</h4>
+      <p>Available hardware is a single 8&nbsp;GB GPU. Mitigation: the attribute-space design is
+        deliberately small; the heavy 3D generator is frozen and reused, not retrained.</p>
+    </div>
+    <div class="risk">
+      <h4>Someone publishes first</h4>
+      <p>Real — the area produced six papers in twelve months. Mitigation: the audit is already
+        done and reproducible; a short preprint of Pillar I can be posted early to establish priority.</p>
+    </div>
+    <div class="risk">
+      <h4>The drift is load-bearing</h4>
+      <p>If suppressing slow variance destroys accuracy, that would mean the models depend on
+        non-visual structure — a more serious finding than the one proposed, and worth reporting
+        as such.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ 7. VENUES ══════════════════════ -->
+<section id="venues">
+  <p class="eyebrow plain">07 — Target venues</p>
+  <h2>Where this lands</h2>
+  <div class="venues">
+    <div class="venue"><div class="n">IEEE TNNLS</div><div class="q">Q1 · primary target</div>
+      <p>Trustworthy and calibrated neural decoding is squarely in scope, and the venue rewards
+        methodological rigour with statistical backing.</p></div>
+    <div class="venue"><div class="n">Neural Networks</div><div class="q">Q1 · strong fit</div>
+      <p>Regularly publishes critical re-evaluations of neural decoding alongside new methods, so
+        an audit-plus-method paper is a familiar shape here.</p></div>
+    <div class="venue"><div class="n">Information Fusion</div><div class="q">Q1 · high impact</div>
+      <p>Fits if the static/dynamic and multi-attribute fusion aspects are foregrounded.</p></div>
+    <div class="venue"><div class="n">NeuroImage</div><div class="q">Q1 · neuroscience route</div>
+      <p>If the temporal-dynamics and brain-region results carry the paper rather than the method.</p></div>
+  </div>
+</section>
+
+<!-- ══════════════════════ 8. REPRO ══════════════════════ -->
+<section id="repro">
+  <p class="eyebrow plain">08 — Reproducibility</p>
+  <h2>Everything above is already runnable</h2>
+  <p class="lede">
+    All pilot numbers in this document come from the released EEG-3D data, using the authors'
+    official split and normalisation. Nothing is estimated or quoted second-hand except the
+    published figures we compare against.
+  </p>
+  <div class="repro">
+    <b>data</b> &nbsp;huggingface.co/datasets/guozq21/neuro-3D — 720 point clouds, all 12 subjects prepared<br>
+    <b>split</b> &nbsp;objects 00–07 train, 08–09 test, per the official dataloader<br>
+    <b>F1 · F2</b> &nbsp;<code>pilot_a_prior_baselines.py</code>, <code>pilot_a2_metric_saturation.py</code><br>
+    <b>F3 · F4 · F5</b> &nbsp;<code>consolidate_full_cohort.py</code> <span class="dim">(n = 12)</span><br>
+    <b>F6</b> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>pilot_e_signal_forensics.py</code>, <code>pilot_f_drift_removal.py</code><br>
+    <b>I</b> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>pilot_g_identification_metric.py</code><br>
+    <b>III</b> &nbsp;&nbsp;&nbsp;&nbsp;<code>pilot_d_bayes_optimal.py</code>
+  </div>
+
+  <footer>
+    Scope note — our decoders are linear or shrinkage-LDA and reach roughly half the published
+    top-1 accuracy, so findings F4–F6 characterise the signal available to a simple model, not an
+    upper bound on what deep encoders extract. Findings F1–F3 are model-independent: they follow
+    from the released point clouds and colour labels together with the numbers the papers
+    themselves report. F5 corrects our own earlier four-subject result — with the full cohort,
+    cross-subject transfer is weak but not absent.
+  </footer>
+</section>
+
+</div>

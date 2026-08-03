@@ -1,0 +1,19 @@
+device cuda | pool-then-adapt over 12 subjects
+  train:  10368 trials, 12 subjects, static 250, dynamic 300
+  train:   1728 trials, 12 subjects, static 250, dynamic 300
+  test :   1728 trials, 12 subjects, static 250, dynamic 300
+  seed 0: pooled  3.53/11.92   fine-tuned  3.36/13.14
+  seed 1: pooled  3.82/12.73   fine-tuned  3.88/14.00
+  seed 2: pooled  3.59/13.95   fine-tuned  3.65/14.06
+
+==================================================================
+                              top-1    top-5      95% CI top-1
+==================================================================
+chance                         1.39     6.94
+Neuro-3D CVPR'25               5.91    16.30
+BrainGS CVPR'26                6.48    18.75
+ours, pooled                   3.88    13.37   [2.95, 4.80]
+ours, finetuned                4.11    14.58   [3.18, 5.03]
+==================================================================
+fine-tuning effect: +0.23 top-1
+saved -> results/model_finetune.json

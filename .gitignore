@@ -1,0 +1,43 @@
+# ---- data -----------------------------------------------------------------
+# EEG-3D is 4.8 GB and publicly available; scripts/download_data.py fetches it.
+data/
+
+# ---- model artefacts ------------------------------------------------------
+# 27 MB of checkpoints, all regenerable
+model/ckpt/
+# per-seed score caches used to resume interrupted runs
+results/_seedscores_*.npz
+
+# ---- source papers --------------------------------------------------------
+# Not redistributed here; see README for arXiv / CVF Open Access links.
+lit/
+
+# ---- LaTeX build artefacts (manuscript/main.pdf IS tracked) ---------------
+manuscript/*.aux
+manuscript/*.log
+manuscript/*.bbl
+manuscript/*.blg
+manuscript/*.out
+manuscript/*.synctex.gz
+manuscript/*.toc
+manuscript/*.fls
+manuscript/*.fdb_latexmk
+
+# ---- python ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# ---- editors / os ---------------------------------------------------------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- scratch --------------------------------------------------------------
+tmp_pip/
+*.tmp

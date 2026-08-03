@@ -1,0 +1,128 @@
+{
+  "predictors": {
+    "sub01": {
+      "repetition_reliability": 0.11313668862721905,
+      "explainable_variance": 0.5007579736679145,
+      "drift_fraction": 0.5044442280484099,
+      "alpha_ratio": 0.2859513353445365,
+      "artefact_rate": 0.019464301215277778
+    },
+    "sub02": {
+      "repetition_reliability": 0.05220296074657807,
+      "explainable_variance": 0.505729567129841,
+      "drift_fraction": 0.5915937579146355,
+      "alpha_ratio": 0.051188395044796275,
+      "artefact_rate": 0.041193359375
+    },
+    "sub03": {
+      "repetition_reliability": 0.16698691707661387,
+      "explainable_variance": 0.5071563021175153,
+      "drift_fraction": 0.4757531919788817,
+      "alpha_ratio": 0.11359354203371988,
+      "artefact_rate": 0.02020464409722222
+    },
+    "sub04": {
+      "repetition_reliability": 0.034931958123362465,
+      "explainable_variance": 0.5003436916262181,
+      "drift_fraction": 0.2677023698739272,
+      "alpha_ratio": 0.12920683686447915,
+      "artefact_rate": 0.016849446614583333
+    },
+    "sub05": {
+      "repetition_reliability": 0.12621874003647537,
+      "explainable_variance": 0.4930139090406586,
+      "drift_fraction": 0.5932607496560667,
+      "alpha_ratio": 0.08457916544851962,
+      "artefact_rate": 0.027393717447916667
+    },
+    "sub06": {
+      "repetition_reliability": 0.008855067923623434,
+      "explainable_variance": 0.49266402784409974,
+      "drift_fraction": 0.5850280237058113,
+      "alpha_ratio": 0.07811476277670834,
+      "artefact_rate": 0.02291845703125
+    },
+    "sub07": {
+      "repetition_reliability": 0.20415486038322916,
+      "explainable_variance": 0.49478091391307194,
+      "drift_fraction": 0.5808754508379014,
+      "alpha_ratio": 0.10679442482463661,
+      "artefact_rate": 0.0385947265625
+    },
+    "sub08": {
+      "repetition_reliability": 0.018824417298843706,
+      "explainable_variance": 0.49784066288427864,
+      "drift_fraction": 0.5509942672092453,
+      "alpha_ratio": 0.07805798550561494,
+      "artefact_rate": 0.019954264322916665
+    },
+    "sub09": {
+      "repetition_reliability": 0.013924205583248507,
+      "explainable_variance": 0.4944801610471086,
+      "drift_fraction": 0.6109527437526047,
+      "alpha_ratio": 0.07347939223393804,
+      "artefact_rate": 0.03549310980902778
+    },
+    "sub10": {
+      "repetition_reliability": 0.04563455415986038,
+      "explainable_variance": 0.4965634605942612,
+      "drift_fraction": 0.45357010201952097,
+      "alpha_ratio": 0.043857070580195626,
+      "artefact_rate": 0.020902723524305555
+    },
+    "sub11": {
+      "repetition_reliability": 0.0974436323654132,
+      "explainable_variance": 0.5077835101310392,
+      "drift_fraction": 0.4377476684652837,
+      "alpha_ratio": 0.1976414919756295,
+      "artefact_rate": 0.021917046440972223
+    },
+    "sub12": {
+      "repetition_reliability": 0.05356380042864769,
+      "explainable_variance": 0.49979956690313404,
+      "drift_fraction": 0.4097916276949151,
+      "alpha_ratio": 0.13327067661684885,
+      "artefact_rate": 0.017255859375
+    }
+  },
+  "decodability": {
+    "sub01": 4.340277777777778,
+    "sub02": 1.5625,
+    "sub03": 4.861111111111111,
+    "sub04": 2.7777777777777777,
+    "sub05": 1.736111111111111,
+    "sub06": 2.7777777777777777,
+    "sub07": 5.729166666666667,
+    "sub08": 0.8680555555555556,
+    "sub09": 2.6041666666666665,
+    "sub10": 2.0833333333333335,
+    "sub11": 4.687499999999999,
+    "sub12": 1.5625
+  },
+  "correlations": {
+    "repetition_reliability": {
+      "rho": 0.48421350701752763,
+      "p": 0.11066963298488287
+    },
+    "explainable_variance": {
+      "rho": 0.21052761174675116,
+      "p": 0.5113262198542037
+    },
+    "drift_fraction": {
+      "rho": -0.16842208939740091,
+      "p": 0.6008049842821443
+    },
+    "alpha_ratio": {
+      "rho": 0.48421350701752763,
+      "p": 0.11066963298488287
+    },
+    "artefact_rate": {
+      "rho": 0.06666707705313786,
+      "p": 0.8369048494563922
+    },
+    "combined_loso": {
+      "rho": 0.0035087935291125195,
+      "p": 0.9913652201695151
+    }
+  }
+}

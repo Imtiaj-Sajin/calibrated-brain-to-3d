@@ -1,0 +1,47 @@
+cohort: 12 subjects
+
+feature dim 1280, 1152 train / 144 test per subject
+
+PER-SUBJECT models (the published setting)
+  sub01: obj  2.78/11.81 p=0.156 | col 36.11 (bal 22.26)
+  sub02: obj  1.39/ 9.72 p=0.573 | col 40.28 (bal 19.94)
+  sub03: obj  4.17/17.36 p=0.012 | col 36.81 (bal 16.16)
+  sub04: obj  0.69/13.19 p=0.872 | col 31.94 (bal 15.18)
+  sub05: obj  2.78/ 7.64 p=0.142 | col 36.81 (bal 19.16)
+  sub06: obj  1.39/ 9.72 p=0.613 | col 37.50 (bal 18.58)
+  sub07: obj  4.17/15.28 p=0.008 | col 34.72 (bal 19.85)
+  sub08: obj  2.08/ 9.72 p=0.329 | col 38.89 (bal 16.91)
+  sub09: obj  2.08/ 6.94 p=0.341 | col 32.64 (bal 15.29)
+  sub10: obj  3.47/ 7.64 p=0.060 | col 42.36 (bal 20.27)
+  sub11: obj  2.08/12.50 p=0.341 | col 38.89 (bal 18.75)
+  sub12: obj  2.08/ 7.64 p=0.335 | col 35.42 (bal 17.71)
+
+POOLED model (all subjects, one classifier)
+  pooled training set: 13824 trials (1152x per subject)
+  sub01: obj  4.17/11.11 p=0.012 | col 42.36 (bal 17.87)
+  sub02: obj  1.39/10.42 p=0.645 | col 44.44 (bal 18.12)
+  sub03: obj  5.56/18.06 p=0.004 | col 36.11 (bal 17.43)
+  sub04: obj  2.08/12.50 p=0.331 | col 39.58 (bal 19.47)
+  sub05: obj  2.78/ 5.56 p=0.152 | col 40.28 (bal 17.54)
+  sub06: obj  2.78/11.81 p=0.178 | col 41.67 (bal 18.35)
+  sub07: obj  4.86/14.58 p=0.002 | col 38.89 (bal 17.15)
+  sub08: obj  0.69/ 4.86 p=0.876 | col 36.81 (bal 15.23)
+  sub09: obj  3.47/ 9.72 p=0.058 | col 42.36 (bal 18.67)
+  sub10: obj  1.39/ 9.03 p=0.611 | col 40.97 (bal 21.87)
+  sub11: obj  2.08/13.89 p=0.319 | col 43.06 (bal 17.73)
+  sub12: obj  0.69/ 8.33 p=0.864 | col 39.58 (bal 17.90)
+
+============================================================================
+                         obj@1   obj@5   col@1  col bal   #sig
+============================================================================
+chance / majority         1.39    6.94   41.67    16.67
+Neuro-3D  CVPR25          5.91   16.30   39.93        —      —
+BrainGS   CVPR26          6.48   18.75   42.20        —      —
+----------------------------------------------------------------------------
+ours, per-subject         2.43   10.76   36.86    18.34    2/12
+ours, POOLED              2.66   10.82   40.51    18.11    3/12
+============================================================================
+pooling effect: obj@1 +0.23, obj@5 +0.06
+paired t-test over subjects: t=+0.63, p=0.5400
+
+saved -> g:\codes\Ass\ML_1\project\results\model_shallow_pooled.json

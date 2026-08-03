@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering\small
+\caption{Stimulus-blind ($\varnothing$, zero neural information) and oracle ($\star$, told
+the true category) baselines on the EEG-3D test split, against the published results.
+Chamfer is reported $\times 100$; F1 at the stated distance threshold.}
+\label{tab:baselines}
+\begin{tabular}{lccccc}
+\toprule
+Predictor & & CD$_{L2}$ & CD$_{L1}$ & F1@.01 & F1@.02 \\
+\midrule
+Unit sphere shell & $\varnothing$ & 52.58 & 92.84 & 0.01 & 0.12 \\
+Random training object & $\varnothing$ & 16.97 & 45.69 & 0.45 & 2.62 \\
+One fixed shape for all 144 & $\varnothing$ & 9.85 & 34.68 & 0.54 & 3.36 \\
+Sibling test object, same category & $\star$ & 8.80 & 29.21 & 1.26 & 6.41 \\
+Best-of-5 random training & $\varnothing$ & 6.47 & 27.74 & 1.04 & 5.09 \\
+Oracle category medoid & $\star$ & 6.12 & 23.86 & 1.68 & 8.60 \\
+Oracle category, best-of-5 & $\star$ & 2.78 & 16.27 & 2.41 & 11.93 \\
+\midrule
+Neuro-3D~\cite{neuro3d} \emph{reported} & & 5.35 & --- & \multicolumn{2}{c}{F1 $=77.01$, $\tau$ unstated} \\
+BrainGS~\cite{braings} \emph{reported}  & & 2.32 & --- & \multicolumn{2}{c}{---} \\
+\bottomrule
+\end{tabular}
+\end{table*}
